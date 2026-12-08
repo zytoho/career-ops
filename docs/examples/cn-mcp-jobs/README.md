@@ -1,5 +1,7 @@
 # mcp-jobs 旁路桥接（路线 B 示例）
 
+本机从安装到扫描的步骤见 [LOCAL-SETUP.md](LOCAL-SETUP.md)。
+
 把本机的 [mcp-jobs](https://github.com/mergedao/mcp-jobs)（分支 `fix/mcp-search-stability`）搜索结果，转成 career-ops `local_parser` 要的 `jobs-json-v1`，从标准输出交给 `scan.mjs`。
 
 这是可选示例，不是内置职位源。没有改 `providers/`、`scan.mjs` 或其它核心代码。`local/` 和 `plugins.local/` 都在 `.gitignore` 里，所以脚本放在本目录，而不是那两个目录。
