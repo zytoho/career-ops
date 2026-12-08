@@ -1,0 +1,27 @@
+# 片段，不是完整配置。粘贴到你自己的 portals.yml 的 tracked_companies: 下面。
+# 不要提交 portals.yml。字段按 docs/local-parser-cookbook.md：
+#   scan_method: local_parser
+#   parser.command / parser.script / parser.args / parser.format
+# parser.timeout_ms 是 providers/local-parser.mjs 与 validate-portals.mjs 已有的字段
+# （默认 20000）。桥接脚本等待 mcp_search_job 最多 150 秒，不写这个键的话扫描会先杀掉子进程。
+# parser.script 必须落在仓库根目录内，或数据根的 local/ 内。下面这条指向本示例，在仓库内，合法。
+
+tracked_companies:
+  - name: mcp-jobs 国内旁路
+    # 绝对职位 URL 不会按这个地址重写。它只是 local_parser 要求的 https 锚点。
+    careers_url: https://www.liepin.com/
+    scan_method: local_parser
+    parser:
+      command: node
+      script: docs/examples/cn-mcp-jobs/mcp-jobs-bridge.mjs
+      args:
+        - --keyword
+        - Java
+        - --city
+        - 上海
+        # 可选。重复 --public-page 把公开页交给 mcp_search_job 的 publicPages。
+        # - --public-page
+        # - https://www.liepin.com/job/1986742077.shtml
+      format: jobs-json-v1
+      timeout_ms: 150000
+    enabled: false
